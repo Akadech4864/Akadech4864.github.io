@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ระบบข้อมูลคดี · CIB</title>
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- หน้ารวมทางเข้าเว็บแอพคดี (ผู้ใช้สั่ง 9 ธ.ค. 69) — ไฟล์สาธารณะ : ห้ามมีชื่อคดี / ชื่อบุคคล / หน่วยงาน / ลิงก์ชีต
+     ชื่อคดีบนการ์ด = ชื่อที่เว็บนั้นจำไว้ในเครื่องหลังเข้าระบบสำเร็จ (localStorage ของ origin เดียวกัน) หรือชื่อที่ตั้งเองในเครื่องนี้ -->
+<style>
+:root{--nav:#00264D;--nav2:#0B3A6E;--y:#FFD403;--bg:#F3F5F9;--card:#fff;--ink:#14213D;--mu:#5F6B7A;--line:#E1E6EE}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1726;--card:#16223A;--ink:#E8EEF8;--mu:#9AA8BC;--line:#26344F}.go{background:var(--y)!important;color:var(--nav)!important}header{border-bottom:1px solid #26344F}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Sarabun","Leelawadee UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--nav);color:#fff;padding:28px 20px 70px;text-align:center;position:relative}
+header img{width:84px;height:84px;border-radius:50%;border:3px solid var(--y);object-fit:cover;background:#fff}
+header h1{margin:12px 0 4px;font-size:1.7rem;font-weight:700;color:var(--y);letter-spacing:.2px}
+header p{margin:0;color:#C9D6EA;font-size:.95rem}
+main{flex:1;width:100%;max-width:1080px;margin:-46px auto 0;padding:0 16px 24px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(0,38,77,.10);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,38,77,.16)}
+.top{display:flex;gap:14px;align-items:center;padding:18px 18px 12px}
+.top img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--y);background:#fff}
+.no{font-size:.78rem;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.6px}
+.t{font-size:1.15rem;font-weight:700;line-height:1.3;margin:2px 0 2px;word-break:break-word}
+.sb{font-size:.84rem;color:var(--y);margin:0 0 4px}
+.s{font-size:.82rem;color:var(--mu);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#9AA8BC;display:inline-block}
+.dot.on{background:#2E7D32}
+.path{font-family:Consolas,monospace;font-size:.78rem;color:var(--mu);padding:0 18px 12px;word-break:break-all}
+.act{display:flex;gap:8px;padding:12px 18px 18px;margin-top:auto;border-top:1px solid var(--line)}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 14px;font:600 1rem "Sarabun",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.go{background:var(--nav);color:#fff}
+.go:hover{background:var(--nav2)}
+.ic{flex:none;width:44px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.ic:hover{border-color:var(--nav);color:var(--nav)}
+.ic svg,.go svg{width:18px;height:18px}
+.note{margin:18px auto 0;max-width:760px;font-size:.84rem;color:var(--mu);text-align:center;line-height:1.6}
+.note b{color:var(--ink)}
+footer{text-align:center;font-size:.8rem;color:var(--mu);padding:14px 16px 22px}
+.edit{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.edit.on{display:flex}
+.box{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.box h3{margin:0 0 10px;font-size:1.05rem}
+.box input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:1rem "Sarabun",sans-serif;background:var(--bg);color:var(--ink)}
+.box small{display:block;color:var(--mu);margin-top:8px;line-height:1.5}
+.box .row{display:flex;gap:8px;margin-top:14px}
+.box .row .btn{flex:1}
+.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.jpg" alt="CIB">
+  <h1>ระบบข้อมูลคดี</h1>
+  <p>เลือกคดีเพื่อเข้าเว็บแอพ — แต่ละคดีใช้รหัสเข้าเว็บของคดีนั้น</p>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="note">หน้านี้เป็นทางเข้าเท่านั้น ไม่มีข้อมูลในสำนวน · แต่ละคดีใช้รหัสเข้าเว็บของคดีนั้น · ตั้งชื่อที่แสดงเองได้ด้วยปุ่ม ✎ (จำในเครื่องนี้เท่านั้น) · <b>เอกสารลับ — เฉพาะผู้ได้รับอนุญาต</b></p>
+</main>
+<footer>CIB · ระบบข้อมูลคดี</footer>
+<div class="edit" id="ed"><div class="box">
+  <h3>ตั้งชื่อที่แสดงบนการ์ด</h3>
+  <input id="edIn" maxlength="80" autocomplete="off">
+  <small>ชื่อนี้เก็บในเครื่องนี้เท่านั้น ไม่ส่งไปที่ใด · เว้นว่าง = ใช้ชื่อคดีตามเว็บ</small>
+  <div class="row"><button class="btn sec" id="edX" type="button">ยกเลิก</button><button class="btn go" id="edOk" type="button">บันทึก</button></div>
+</div></div>
+<script>
+(() => {
+  // path = โฟลเดอร์ของเว็บแอพใน GitHub Pages บัญชีเดียวกัน ; kp = คำนำหน้าคีย์ที่เว็บนั้นใช้เก็บในเบราว์เซอร์ ("" = เว็บต้นแบบ ; "dashboard-2:" = เว็บคดีอื่น ; null = เว็บที่ไม่ได้จำการเข้าระบบ)
+  // def = ชื่อคดี (ผู้ใช้อนุญาตให้แสดง 9 ธ.ค. 69) ตรงกับชื่อคดีในเว็บนั้น ; sub = เว็บนั้นใช้ทำอะไร
+  const SITES = [
+    { k: "s1", path: "/dashboard/", kp: "", def: "คดีมูลนิธิองค์กรทำดี", sub: "เส้นทางการเงิน · สำนวน · ทรัพย์สิน" },
+    { k: "s2", path: "/atm-dashboard/", kp: null, def: "คดี Luxury Scammer", sub: "วิเคราะห์สาขาตู้ ATM" },
+    { k: "s3", path: "/GunJompalang/", kp: "dashboard-2:", def: "คดีมูลนิธิ กัน จอมพลัง", sub: "เส้นทางการเงิน · แผนสั่งการ · สำนวน", img: "/GunJompalang/brand.jpg" },
+  ];
+  const LS = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const lbl = () => { try { return JSON.parse(LS("portal_lbl") || "{}"); } catch (e) { return {}; } };
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const okImg = (u) => /^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(u || "");
+  const IC = {
+    go: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    tab: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    ed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg>',
+  };
+  function info(s) {
+    const L = lbl(), mem = s.kp == null ? "" : (LS(s.kp + "cib_title") || "").trim();
+    const br = s.kp == null ? "" : LS(s.kp + "cib_brand") || LS(s.kp + "cib_icon") || "";
+    return { t: (L[s.k] || "").trim() || s.def, mem: !!mem, own: !!(L[s.k] || "").trim(), img: okImg(br) ? br : s.img || "logo.jpg" };
+  }
+  function paint() {
+    document.getElementById("grid").innerHTML = SITES.map((s, i) => { const I = info(s);
+      return `<div class="card"><div class="top"><img src="${esc(I.img)}" alt="" onerror="this.src='logo.jpg'"><div><div class="no">คดีที่ ${i + 1}</div><div class="t">${esc(I.t)}</div>${s.sub ? `<div class="sb">${esc(s.sub)}</div>` : ""}
+        <div class="s"><span class="dot${I.mem ? " on" : ""}"></span>${I.own ? "ชื่อที่ตั้งเองในเครื่องนี้" : I.mem ? "เคยเข้าระบบในเครื่องนี้" : s.kp == null ? "ใช้รหัสเข้าเว็บของคดีนี้" : "ยังไม่เคยเข้าระบบในเครื่องนี้"}</div></div></div>
+        <div class="path">${esc(location.origin + s.path)}</div>
+        <div class="act"><a class="btn go" href="${s.path}">${IC.go} เข้าเว็บแอพ</a><a class="btn ic" href="${s.path}" target="_blank" rel="noopener" title="เปิดในแท็บใหม่" aria-label="เปิดในแท็บใหม่">${IC.tab}</a><button class="btn ic" type="button" data-ed="${s.k}" title="ตั้งชื่อที่แสดงในเครื่องนี้" aria-label="ตั้งชื่อที่แสดง">${IC.ed}</button></div></div>`; }).join("");
+  }
+  let cur = null; const ed = document.getElementById("ed"), inp = document.getElementById("edIn");
+  document.getElementById("grid").addEventListener("click", (e) => { const b = e.target.closest("[data-ed]"); if (!b) return; cur = b.dataset.ed; inp.value = lbl()[cur] || ""; ed.classList.add("on"); inp.focus(); });
+  const close = () => { ed.classList.remove("on"); cur = null; };
+  document.getElementById("edX").onclick = close;
+  ed.addEventListener("click", (e) => { if (e.target === ed) close(); });
+  document.getElementById("edOk").onclick = () => { const L = lbl(), v = inp.value.trim(); if (v) L[cur] = v; else delete L[cur]; try { localStorage.setItem("portal_lbl", JSON.stringify(L)); } catch (e) { } close(); paint(); };
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("edOk").click(); if (e.key === "Escape") close(); });
+  addEventListener("pageshow", paint); addEventListener("focus", paint);
+  paint();
+})();
+</script>
+</body>
+</html>
